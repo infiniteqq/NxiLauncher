@@ -1,0 +1,58 @@
+{
+  "games": [
+    {
+      "id": "supertuxkart",
+      "title": "SuperTuxKart",
+      "genre": "Racing",
+      "description": "3D open-source kart racer with tracks, karts and online play.",
+      "about": "Race Tux and friends across colourful tracks, grab power-ups and fight for first place. Play the story mode on your own, share a screen with friends, or race online.",
+      "tags": ["Single player", "Split screen", "Online"],
+      "license": "GPL",
+      "source": { "github": "supertuxkart/stk-code", "asset": "win\\.zip$" },
+      "exe": "supertuxkart\\.exe$",
+      "color": "#f59e0b",
+      "achievements": [
+        { "id": "grid", "name": "On the grid", "description": "Start SuperTuxKart.", "type": "launches", "target": 1, "points": 10 },
+        { "id": "laps", "name": "Lap after lap", "description": "Play for 30 minutes.", "type": "playtime", "target": 1800, "points": 15 },
+        { "id": "season", "name": "Season regular", "description": "Play on 3 different days.", "type": "days", "target": 3, "points": 25 },
+        { "id": "veteran", "name": "Grand Prix veteran", "description": "Play for 10 hours.", "type": "playtime", "target": 36000, "points": 60 }
+      ]
+    },
+    {
+      "id": "luanti",
+      "title": "Luanti (Minetest)",
+      "genre": "Sandbox",
+      "description": "Voxel sandbox game engine with thousands of community games and mods.",
+      "about": "Dig, build and explore in worlds made of blocks. Browse community-made games and mods from inside the app, then play alone or join a server.",
+      "tags": ["Single player", "Multiplayer", "Mods"],
+      "license": "LGPL",
+      "source": { "github": "luanti-org/luanti", "asset": "win64\\.zip$" },
+      "exe": "luanti\\.exe$",
+      "color": "#22c55e",
+      "achievements": [
+        { "id": "block", "name": "First block", "description": "Start Luanti.", "type": "launches", "target": 1, "points": 10 },
+        { "id": "settling", "name": "Settling in", "description": "Play for 1 hour.", "type": "playtime", "target": 3600, "points": 20 },
+        { "id": "homestead", "name": "Homesteader", "description": "Play on 3 different days.", "type": "days", "target": 3, "points": 25 },
+        { "id": "builder", "name": "Master builder", "description": "Play for 10 hours.", "type": "playtime", "target": 36000, "points": 60 }
+      ]
+    },
+    {
+      "id": "cdda",
+      "title": "Cataclysm: Dark Days Ahead",
+      "genre": "Roguelike",
+      "description": "Turn-based survival roguelike in a post-apocalyptic world.",
+      "about": "Scavenge, craft and stay alive after the world has ended. A deep turn-based survival game where every decision about food, shelter and danger counts.",
+      "tags": ["Single player", "Turn-based", "Survival"],
+      "license": "CC BY-SA",
+      "source": { "github": "CleverRaven/Cataclysm-DDA", "asset": "windows-with-graphics-x64.*\\.zip$" },
+      "exe": "cataclysm-tiles\\.exe$",
+      "color": "#a855f7",
+      "achievements": [
+        { "id": "dayone", "name": "Day one", "description": "Start Cataclysm: Dark Days Ahead.", "type": "launches", "target": 1, "points": 10 },
+        { "id": "breathing", "name": "Still breathing", "description": "Play for 1 hour.", "type": "playtime", "target": 3600, "points": 20 },
+        { "id": "scavenger", "name": "Seasoned scavenger", "description": "Play on 3 different days.", "type": "days", "target": 3, "points": 25 },
+        { "id": "winter", "name": "Long winter", "description": "Play for 20 hours.", "type": "playtime", "target": 72000, "points": 80 }
+      ]
+    }
+  ]
+}

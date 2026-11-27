@@ -1,0 +1,41 @@
+/* NXILauncher branding, the notification list and the phone and overlay settings. */
+.brand img { width: 24px; height: 24px; }
+.brand span { text-transform: none; letter-spacing: .04em; font-size: 13px; font-weight: 600; }
+.brand b { margin-right: 1px; font-weight: 800; background: linear-gradient(90deg, #22d3ff, #b05cff 70%, #f044ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* notifications inside the launcher */
+#toasts .notice { width: min(340px, calc(100vw - 32px)); }
+
+.account.bell { position: relative; justify-content: center; width: 34px; padding: 0; }
+.account.bell b { position: absolute; top: -3px; right: -4px; min-width: 15px; padding: 0 3px; border-radius: 99px; background: linear-gradient(90deg, #2d73ff, #c23cf0); color: #fff; font-size: 10px; line-height: 15px; }
+body.big .bell, body.big .notices { display: none; }
+.notices { position: fixed; z-index: 20; top: 38px; right: 150px; display: flex; flex-direction: column; width: min(360px, calc(100vw - 24px)); max-height: min(520px, calc(100vh - 60px)); background: #1f232b; border: 1px solid #3a414c; border-radius: 4px; box-shadow: 0 18px 50px rgba(0, 0, 0, .65); -webkit-app-region: no-drag; }
+.notices header { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.notices ul { min-height: 0; margin: 0; padding: 0; overflow: auto; list-style: none; }
+.notices > p { padding: 22px 14px; }
+.notice-row { display: flex; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.notice-row.unread { background: rgba(108, 99, 255, .14); }
+.notice-row .notice-art { width: 40px; height: 40px; }
+.notice-row .notice-art .icon { width: 20px; height: 20px; }
+.notice-row > div { display: grid; min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
+.notice-row small { color: #8fb8d8; font-size: 11px; }
+.notice-row span { color: var(--muted); font-size: 12px; }
+.notice-row time { color: #697886; font-size: 11px; }
+.notice-row.achievement .notice-art { background: linear-gradient(140deg, #e9b949, #a96d12); }
+.notice-row.achievement small { color: #e9b949; }
+.notice-row.download .notice-art { background: linear-gradient(140deg, #75b022, #3f6a14); }
+.notice-row.error .notice-art { background: linear-gradient(140deg, #d9534f, #8a221f); }
+
+.settings .check select { flex: none; width: 220px; }
+.settings select { padding: 6px 10px; background: #32353c; border: 1px solid transparent; border-radius: 2px; color: var(--bright); font: inherit; }
+.devices { display: grid; gap: 8px; }
+.device { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: rgba(0, 0, 0, .25); border-radius: 3px; }
+.device > div { display: grid; flex: 1; min-width: 0; }
+.device small { color: var(--muted); }
+
+.pair { width: min(360px, calc(100vw - 32px)); padding: 24px; background: #1f232b; border: 1px solid #3a414c; border-radius: 6px; color: var(--ink); text-align: center; box-shadow: 0 30px 80px rgba(0, 0, 0, .7); }
+.pair[open] { display: grid; justify-items: center; gap: 12px; }
+.pair::backdrop { background: rgba(0, 0, 0, .7); }
+.pair .form { width: 100%; text-align: left; }
+.pair canvas.qr { width: 240px; height: 240px; border-radius: 6px; }
+.pair canvas.expired { opacity: .15; }

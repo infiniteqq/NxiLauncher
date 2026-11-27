@@ -1,0 +1,9 @@
+{
+  "name": "nxilauncher",
+  "productName": "NXILauncher",
+  "version": "3.0.0",
+  "description": "NXILauncher, a launcher for free and open-source games",
+  "main": "main.js",
+  "scripts": { "start": "electron ." },
+  "devDependencies": { "electron": "^33.0.0" }
+}

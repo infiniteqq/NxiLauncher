@@ -1,0 +1,7 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+body { color: #c7d5e0; font: 13px/1.4 "Segoe UI", system-ui, sans-serif; user-select: none; }
+#stack { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; height: 100%; }
+#stack .notice { flex: none; width: 332px; margin: 0 8px 8px 0; }
+.icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon.solid { fill: currentColor; }

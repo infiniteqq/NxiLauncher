@@ -1,0 +1,24 @@
+/* The notification card, shared by the desktop pop-up, the launcher and the overlay. */
+.notice { position: relative; display: flex; align-items: center; gap: 12px; height: 80px; padding: 0 14px 0 12px; overflow: hidden; background: linear-gradient(160deg, #2b3039, #1a1d23); border: 1px solid #3a414c; border-radius: 3px; box-shadow: 0 4px 14px rgba(0, 0, 0, .55); color: #c7d5e0; text-align: left; animation: notice-in .38s cubic-bezier(.2, .9, .25, 1); }
+.notice.leaving { animation: notice-out .3s ease-in forwards; }
+/* A thin line that runs down while the card is on screen. */
+.notice::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, #22d3ff, #6c63ff, #f044ff); transform-origin: left; animation: notice-time 6s linear forwards; }
+.notice-art { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 3px; background: linear-gradient(140deg, #2d73ff, #7b2fd0); color: #fff; }
+.notice-art .icon { width: 28px; height: 28px; }
+.notice-art img { width: 100%; height: 100%; border-radius: 3px; }
+.notice-text { display: grid; min-width: 0; line-height: 1.35; }
+.notice-text small, .notice-text strong, .notice-text span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notice-text small { color: #8fb8d8; font-size: 11px; }
+.notice-text strong { color: #fff; font-size: 15px; font-weight: 600; }
+.notice-text span { color: #98a6b3; font-size: 12px; }
+.notice.achievement { border-color: #6d5a2a; }
+.notice.achievement .notice-art { background: linear-gradient(140deg, #e9b949, #a96d12); color: #fff8e2; animation: notice-shine 1.6s ease-out .3s; }
+.notice.achievement small { color: #e9b949; }
+.notice.download .notice-art { background: linear-gradient(140deg, #75b022, #3f6a14); }
+.notice.error .notice-art { background: linear-gradient(140deg, #d9534f, #8a221f); }
+.notice.error small { color: #ff8a80; }
+@keyframes notice-in { from { opacity: 0; transform: translateY(100%); } }
+@keyframes notice-out { to { opacity: 0; transform: translateX(110%); } }
+@keyframes notice-time { to { transform: scaleX(0); } }
+@keyframes notice-shine { 35% { box-shadow: 0 0 20px 4px rgba(233, 185, 73, .75); } }
+@media (prefers-reduced-motion: reduce) { .notice, .notice *, .notice::after { animation: none !important; } .notice::after { display: none; } }

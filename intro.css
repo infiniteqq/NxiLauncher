@@ -1,0 +1,183 @@
+/* Big Picture start-up animations, controller logos and button drawings. */
+
+/* ---------- shared by every start-up animation ---------- */
+#intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; background: radial-gradient(90% 70% at 50% 45%, #15142b, #05060c 70%); cursor: none; -webkit-app-region: no-drag; font-size: clamp(14px, 1.4vw, 36px); }
+#intro.leaving { animation: intro-out .45s ease-in forwards; pointer-events: none; }
+.intro-mark { position: relative; width: 34vmin; height: 34vmin; }
+.intro-core { position: relative; z-index: 1; display: grid; justify-items: center; gap: .5em; margin-bottom: 4vmin; }
+.intro-logo { position: relative; width: 100%; height: 100%; }
+.intro-name { color: #fff; font-size: 2.6em; font-weight: 600; letter-spacing: .06em; white-space: nowrap; }
+.intro-name b { margin-right: .03em; font-weight: 800; background: linear-gradient(90deg, #22d3ff, #b05cff 70%, #f044ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.intro-sub { color: #9aa6c4; font-size: .95em; letter-spacing: .55em; text-transform: uppercase; padding-left: .55em; }
+.intro-foot { position: absolute; z-index: 2; bottom: 6vh; display: flex; align-items: center; gap: .7em; color: #aab4cc; text-shadow: 0 0 .6em #000; animation: intro-fade .6s ease-out 1.2s both; }
+.intro-foot .pad-logo { width: 1.7em; height: 1.7em; color: #fff; }
+.intro-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.intro-canvas.over { z-index: 2; pointer-events: none; }
+@keyframes intro-fade { from { opacity: 0; } }
+@keyframes intro-out { to { opacity: 0; transform: scale(1.12); } }
+@keyframes intro-name { from { opacity: 0; letter-spacing: .5em; filter: blur(1vmin); } to { opacity: 1; letter-spacing: .06em; filter: none; } }
+@keyframes intro-breathe { to { filter: drop-shadow(0 0 3vmin rgba(140, 110, 255, .75)); } }
+
+/* ---------- orbit ---------- */
+.intro-glow { position: absolute; inset: -18vmin; border-radius: 50%; background: radial-gradient(circle at 35% 50%, rgba(34, 211, 255, .45), transparent 60%), radial-gradient(circle at 65% 50%, rgba(240, 68, 255, .4), transparent 60%); filter: blur(30px); animation: intro-glow 4.9s ease-out both; }
+.intro-ring { position: absolute; inset: 0; border: .35vmin solid transparent; border-radius: 50%; border-top-color: #22d3ff; border-bottom-color: #f044ff; opacity: 0; }
+.intro-ring.early { animation: intro-ring-back 1.5s cubic-bezier(.15, .7, .3, 1) .85s both; }
+.intro-ring.one { animation: intro-ring 1.7s cubic-bezier(.15, .7, .3, 1) 2.2s both; }
+.intro-ring.two { animation: intro-ring-back 2s cubic-bezier(.15, .7, .3, 1) 2.45s both; }
+/* The streak of light under the mark. */
+.intro-flare { width: 70vmin; height: .3vmin; min-height: 2px; border-radius: 99px; background: linear-gradient(90deg, transparent, #22d3ff 30%, #fff 50%, #f044ff 70%, transparent); box-shadow: 0 0 2.5vmin rgba(160, 120, 255, .8); animation: intro-flare .9s cubic-bezier(.2, .8, .2, 1) 2.15s both; }
+.style-orbit .intro-logo { animation: orbit-logo 2.2s cubic-bezier(.35, 0, .2, 1) .1s both, intro-breathe 1.2s ease-in-out 2.4s infinite alternate; }
+.style-orbit .intro-name { animation: intro-name .9s cubic-bezier(.2, .8, .2, 1) 2.25s both; }
+.style-orbit .intro-sub { animation: intro-fade .7s ease-out 2.8s both; }
+@keyframes orbit-logo { from { opacity: 0; transform: scale(.25) rotate(-220deg); filter: blur(3vmin) brightness(2.5); } 45% { opacity: .85; } 90% { transform: scale(1.1); filter: brightness(1.7); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes intro-glow { from { opacity: 0; transform: scale(.4); } 46% { opacity: 1; transform: scale(1.05); } to { opacity: .45; transform: scale(1.25); } }
+@keyframes intro-ring { from { opacity: .95; transform: scale(.85) rotate(0deg); } to { opacity: 0; transform: scale(2.7) rotate(200deg); } }
+@keyframes intro-ring-back { from { opacity: .8; transform: scale(.85) rotate(90deg); } to { opacity: 0; transform: scale(2.2) rotate(-150deg); } }
+@keyframes intro-flare { from { opacity: 0; transform: scaleX(0); } 55% { opacity: 1; } to { opacity: .8; transform: scaleX(1); } }
+
+/* ---------- warp ---------- */
+#intro.style-warp { background: #03040c; }
+.warp-flash { position: absolute; inset: 0; z-index: 2; background: radial-gradient(circle at 50% 45%, #fff, rgba(150, 120, 255, .85) 22%, transparent 65%); opacity: 0; pointer-events: none; animation: warp-flash .9s ease-out 1.9s; }
+.style-warp .intro-logo { animation: warp-logo 1s cubic-bezier(.1, .9, .25, 1) 1.97s both, intro-breathe 1.2s ease-in-out 2.95s infinite alternate; }
+.style-warp .intro-name { animation: warp-name .6s cubic-bezier(.1, .9, .25, 1) 2.3s both; }
+.style-warp .intro-sub { animation: intro-fade .6s ease-out 2.65s both; }
+@keyframes warp-flash { 15% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes warp-logo { from { opacity: 0; transform: scale(3.2); filter: blur(4vmin) brightness(3); } 25% { opacity: 1; } to { opacity: 1; transform: none; filter: none; } }
+@keyframes warp-name { from { opacity: 0; transform: scaleX(2.4); filter: blur(1.5vmin); } to { opacity: 1; transform: none; filter: none; } }
+
+/* ---------- synthwave ---------- */
+#intro.style-grid { background: #0a0418; }
+.sw-sky { position: absolute; inset: 0 0 27% 0; background: radial-gradient(60% 70% at 50% 100%, rgba(255, 70, 190, .55), transparent 75%), linear-gradient(#07041a 10%, #1d0b45 60%, #4b1170); animation: intro-fade 1.1s ease-out both; }
+.sw-floor { position: absolute; inset: 73% 0 0 0; overflow: hidden; background: linear-gradient(#2a0850, #0a0418 70%); perspective: 26vh; perspective-origin: 50% 0; }
+.sw-lines { position: absolute; top: 0; left: -100%; width: 300%; height: 200%; transform: rotateX(74deg); transform-origin: 50% 0; background-image: linear-gradient(90deg, rgba(240, 68, 255, .85) 3px, transparent 3px), linear-gradient(rgba(34, 211, 255, .85) 3px, transparent 3px); background-size: 9vmin 9vmin; animation: sw-run .5s linear infinite, intro-fade 1s ease-out both; }
+.sw-horizon { position: absolute; top: 73%; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #22d3ff 20%, #fff 50%, #f044ff 80%, transparent); box-shadow: 0 0 3vmin 1vmin rgba(255, 90, 210, .55); animation: sw-horizon 1s cubic-bezier(.2, .8, .2, 1) both; }
+/* Everything stays above the horizon, clear of the grid lines. */
+.style-grid .intro-core { margin-bottom: 9vmin; }
+.style-grid .intro-mark { width: 30vmin; height: 30vmin; }
+.style-grid .intro-logo { animation: sw-rise 1.7s cubic-bezier(.25, .8, .3, 1) .35s both, sw-sun 1.1s ease-in-out 2.1s infinite alternate; }
+.style-grid .intro-name { margin-top: .35em; text-shadow: 0 0 .25em #f044ff, 0 0 .8em #a21caf; animation: sw-neon .9s steps(1) 1.9s both; }
+.style-grid .intro-name b { filter: drop-shadow(0 0 .25em #22d3ff); text-shadow: none; }
+.style-grid .intro-sub { color: #7ee8ff; text-shadow: 0 0 .5em #22d3ff; animation: intro-fade .7s ease-out 2.45s both; }
+@keyframes sw-run { to { background-position: 0 9vmin; } }
+@keyframes sw-horizon { from { transform: scaleX(0); } }
+/* The clip ends far outside the logo so that its glow is not cut into a square. */
+@keyframes sw-rise { from { clip-path: inset(0 0 100% 0); transform: translateY(100%); } 90% { clip-path: inset(0 0 0 0); } to { clip-path: inset(-100% -100% -100% -100%); transform: none; } }
+@keyframes sw-sun { from { filter: drop-shadow(0 0 2vmin rgba(255, 90, 210, .5)); } to { filter: drop-shadow(0 0 5vmin rgba(255, 90, 210, .95)); } }
+/* A neon tube flickering on. */
+@keyframes sw-neon { 0% { opacity: 0; } 15% { opacity: 1; } 25% { opacity: .15; } 40% { opacity: 1; } 52% { opacity: .35; } 65%, 100% { opacity: 1; } }
+
+/* ---------- glitch ---------- */
+#intro.style-glitch { background: #04060a; }
+.gl-scan { position: absolute; inset: -8px 0 0 0; z-index: 2; pointer-events: none; background: repeating-linear-gradient(rgba(255, 255, 255, .055) 0 1px, transparent 1px 4px); animation: gl-scan .25s linear infinite; }
+.gl-bars i { position: absolute; left: 0; right: 0; height: 2vh; background: linear-gradient(90deg, transparent, rgba(34, 211, 255, .55) 20% 45%, rgba(240, 68, 255, .55) 55% 80%, transparent); opacity: 0; animation: gl-bar .55s steps(1) 3 both; }
+.gl-bars i:nth-child(1) { top: 12%; }
+.gl-bars i:nth-child(2) { top: 71%; height: .6vh; animation-delay: .09s; }
+.gl-bars i:nth-child(3) { top: 38%; height: 5vh; animation-delay: .2s; }
+.gl-bars i:nth-child(4) { top: 55%; height: .3vh; animation-delay: .31s; }
+.gl-bars i:nth-child(5) { top: 86%; height: 3vh; animation-delay: .14s; }
+.gl-bars i:nth-child(6) { top: 26%; height: 1vh; animation-delay: .4s; }
+.gl-copy { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; opacity: 0; }
+.gl-copy.a { filter: hue-rotate(-70deg) saturate(2); animation: gl-slice-a .62s steps(1) 3 both; }
+.gl-copy.b { filter: hue-rotate(110deg) saturate(2); animation: gl-slice-b .47s steps(1) 4 both; }
+.style-glitch .intro-logo { animation: gl-lock 1.9s steps(1) both, intro-breathe 1s ease-in-out 2s infinite alternate; }
+.style-glitch .intro-name { animation: gl-text 1.9s steps(1) .25s both; }
+.style-glitch .intro-sub { animation: gl-text 1.4s steps(1) .85s both; }
+.gl-ready { margin-top: .9em; color: #5fffb0; font: 600 .9em Consolas, monospace; letter-spacing: .08em; }
+.gl-ready span { display: block; width: 16.5ch; overflow: hidden; white-space: nowrap; letter-spacing: normal; animation: gl-type .8s steps(16) 1.9s both; }
+@keyframes gl-scan { to { transform: translateY(8px); } }
+@keyframes gl-bar { 0% { opacity: 0; } 20% { opacity: .9; transform: translateX(-12%); } 35% { opacity: 0; } 60% { opacity: .6; transform: translateX(15%) translateY(3vh); } 75%, 100% { opacity: 0; } }
+@keyframes gl-slice-a { 0% { opacity: .9; clip-path: inset(10% 0 60% 0); transform: translateX(-9%); } 20% { clip-path: inset(62% 0 8% 0); transform: translateX(7%); } 40% { opacity: 0; } 55% { opacity: .85; clip-path: inset(35% 0 40% 0); transform: translateX(-4%) skewX(14deg); } 80%, 100% { opacity: 0; transform: none; } }
+@keyframes gl-slice-b { 0% { opacity: .8; clip-path: inset(48% 0 30% 0); transform: translateX(11%); } 25% { clip-path: inset(0 0 78% 0); transform: translateX(-8%); } 50% { opacity: 0; } 65% { opacity: .8; clip-path: inset(75% 0 4% 0); transform: translateX(5%); } 85%, 100% { opacity: 0; transform: none; } }
+@keyframes gl-lock { 0% { opacity: 0; } 8% { opacity: 1; transform: translateX(3%) scale(1.06); } 14% { opacity: .2; } 22% { opacity: 1; transform: translateX(-4%); } 38% { opacity: .55; transform: skewX(-12deg); } 46% { opacity: 1; transform: translateX(2%); } 63% { opacity: .35; } 70% { opacity: 1; transform: scale(.97); } 82%, 100% { opacity: 1; transform: none; } }
+@keyframes gl-text { 0% { opacity: 0; } 15% { opacity: 1; text-shadow: .12em 0 #f044ff, -.12em 0 #22d3ff; transform: translateX(-.2em); } 28% { opacity: 0; } 42% { opacity: 1; text-shadow: -.18em 0 #f044ff, .18em 0 #22d3ff; transform: translateX(.25em) skewX(18deg); } 60% { opacity: .5; text-shadow: .06em 0 #f044ff, -.06em 0 #22d3ff; transform: none; } 78%, 100% { opacity: 1; text-shadow: none; transform: none; } }
+@keyframes gl-type { from { width: 0; } }
+
+/* ---------- assemble ---------- */
+#intro.style-assemble { background: radial-gradient(70% 60% at 50% 45%, #0d0b1f, #030309 75%); }
+.style-assemble .intro-canvas { animation: as-hand-over .7s ease-in 2s both; }
+.style-assemble .intro-logo { animation: as-logo .8s ease-in 1.9s both, intro-breathe 1.2s ease-in-out 2.7s infinite alternate; }
+.as-burst { position: absolute; top: 50%; left: 50%; width: 30vmin; height: 30vmin; margin: -27vmin 0 0 -15vmin; border-radius: 50%; border: .4vmin solid #b8a4ff; box-shadow: 0 0 6vmin #8a6bff, inset 0 0 6vmin #22d3ff; opacity: 0; animation: as-burst 1.1s cubic-bezier(.1, .8, .3, 1) 2s; }
+.style-assemble .intro-name { animation: as-name .8s ease-out 2.2s both; }
+.style-assemble .intro-sub { animation: intro-fade .6s ease-out 2.55s both; }
+@keyframes as-hand-over { to { opacity: 0; } }
+@keyframes as-logo { from { opacity: 0; filter: brightness(2.6); } to { opacity: 1; filter: none; } }
+@keyframes as-burst { 0% { opacity: .9; transform: scale(.9); } 100% { opacity: 0; transform: scale(4); } }
+@keyframes as-name { from { opacity: 0; transform: translateY(.6em); } }
+
+/* ---------- minimal ---------- */
+#intro.style-minimal { background: #07080e; }
+.style-minimal .intro-mark { width: 22vmin; height: 22vmin; }
+.style-minimal .intro-logo { animation: min-logo .6s ease-out both; }
+.style-minimal .intro-name { font-size: 1.8em; animation: intro-fade .5s ease-out .2s both; }
+.style-minimal .intro-sub { font-size: .75em; animation: intro-fade .5s ease-out .35s both; }
+.style-minimal .intro-foot { animation-delay: .5s; }
+.min-bar { width: 22vmin; height: 3px; margin-top: 1.2em; overflow: hidden; border-radius: 99px; background: #23283a; }
+.min-bar i { display: block; height: 100%; background: linear-gradient(90deg, #22d3ff, #f044ff); transform-origin: left; animation: min-bar 1.5s cubic-bezier(.4, 0, .2, 1) .15s both; }
+@keyframes min-logo { from { opacity: 0; transform: scale(.9); } }
+@keyframes min-bar { from { transform: scaleX(0); } }
+
+/* With animations turned off in Windows the logo simply appears and fades away. */
+@media (prefers-reduced-motion: reduce) {
+  #intro * { animation: none !important; }
+  .intro-ring, .intro-canvas, .warp-flash, .as-burst, .gl-bars, .gl-copy { display: none; }
+  #intro.leaving { animation-name: intro-fade-away; }
+}
+@keyframes intro-fade-away { to { opacity: 0; } }
+
+/* ---------- choosing an animation ---------- */
+.intro-picker { display: grid; gap: 10px; margin-top: 8px; }
+.intro-picker h4 { margin: 0; color: var(--bright); font-size: 13px; }
+.intro-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; }
+.intro-choice { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.intro-pick { display: grid; flex: 1; align-content: start; gap: 4px; width: 100%; padding: 6px 6px 8px; background: rgba(0, 0, 0, .25); border: 2px solid transparent; border-radius: 6px; text-align: left; }
+.intro-pick:hover { background: rgba(138, 107, 255, .16); }
+.intro-pick[aria-pressed=true] { border-color: #8a6bff; background: rgba(138, 107, 255, .2); }
+.intro-pick strong, .intro-pick small { padding: 0 3px; }
+.intro-pick small { color: var(--muted); font-size: 11px; line-height: 1.35; }
+.intro-thumb { display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 4px; background: #05060c; }
+.intro-thumb img { width: 34px; height: 34px; }
+.intro-thumb i { color: #fff; font-size: 28px; font-style: normal; font-weight: 800; }
+.thumb-orbit { background: radial-gradient(circle, rgba(138, 107, 255, .55), #080916 70%); }
+.thumb-warp { background: repeating-conic-gradient(from 3deg, rgba(190, 210, 255, .5) 0 1deg, transparent 1deg 13deg), #03040c; }
+.thumb-warp img { filter: drop-shadow(0 0 8px #fff); }
+.thumb-grid { background: repeating-linear-gradient(90deg, transparent 0 17px, rgba(240, 68, 255, .5) 17px 18px) bottom / 100% 40% no-repeat, linear-gradient(#10072c, #7a1a80 59%, #22d3ff 60% 62%, #1c0838 63%); }
+.thumb-glitch { background: repeating-linear-gradient(#04060a 0 3px, #121a24 3px 4px); }
+.thumb-glitch img { filter: drop-shadow(4px 0 #f044ff) drop-shadow(-4px 0 #22d3ff); }
+.thumb-assemble { background: radial-gradient(#22d3ff 1px, transparent 1.6px) 0 0 / 11px 11px, radial-gradient(#f044ff 1px, transparent 1.6px) 5px 7px / 17px 17px, #05050f; }
+.thumb-minimal { background: #07080e; }
+.thumb-minimal img { width: 24px; height: 24px; }
+.thumb-random { background: linear-gradient(135deg, #14b8f0, #5b5bf5 55%, #c23cf0); }
+.thumb-off { background: repeating-linear-gradient(135deg, #14161f 0 8px, #0b0c13 8px 16px); }
+.big-menu .intro-options { display: grid; grid-template-columns: 1fr 1fr; gap: .6em; }
+
+/* controller logos */
+.pad-logo { flex: none; width: 1.25em; height: 1.25em; fill: currentColor; }
+.pad-logo.generic { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.account .pad-logo { width: 15px; height: 15px; }
+.account .pad-logo.xbox, .big-pad .pad-logo.xbox { color: #6fd35a; }
+.account .pad-logo.playstation, .big-pad .pad-logo.playstation { color: #4f9dff; }
+.account .pad-logo.nintendo, .big-pad .pad-logo.nintendo { color: #ff5a62; }
+.big-pad { display: flex; align-items: center; gap: .55em; margin-left: auto; padding: .35em .9em .35em .7em; background: rgba(255, 255, 255, .08); border-radius: 99px; font-size: .95em; animation: intro-fade .4s ease-out; }
+.big-pad .pad-logo { width: 1.6em; height: 1.6em; }
+.big-pad ~ #big-clock { margin-left: .4em; }
+
+/* button hints */
+.hints { display: flex; flex-wrap: wrap; gap: .5em 1.4em; margin-left: auto; }
+.hints span { display: flex; align-items: center; gap: .5em; }
+.glyph { display: inline-grid; place-items: center; min-width: 1.8em; height: 1.8em; padding: 0 .4em; border-radius: 99px; background: #dfe6ec; color: #0e141b; font: 700 .85em/1 "Segoe UI", sans-serif; }
+.glyph.lb, .glyph.rb, .glyph.start, .glyph.keyboard { border-radius: .35em; }
+
+/* button drawings, dark like the buttons on the controllers */
+.button-art { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.glyph.xbox.a, .glyph.xbox.b, .glyph.xbox.x, .glyph.xbox.y,
+.glyph.playstation.a, .glyph.playstation.b, .glyph.playstation.x, .glyph.playstation.y { background: #181b22; box-shadow: inset 0 0 0 .12em #5b6272; }
+.glyph.xbox.a { color: #7ee060; } .glyph.xbox.b { color: #ff6a62; } .glyph.xbox.x { color: #52b8ff; } .glyph.xbox.y { color: #ffd23e; }
+.glyph.xbox.a, .glyph.xbox.b, .glyph.xbox.x, .glyph.xbox.y { font-size: 1em; font-weight: 800; min-width: 1.65em; height: 1.65em; }
+.glyph.playstation.a { color: #8fb3ff; } .glyph.playstation.b { color: #ff7a80; } .glyph.playstation.x { color: #e69be0; } .glyph.playstation.y { color: #5fe0bd; }
+
+/* the connection notice uses the logo as its picture */
+.notice-art .pad-logo { width: 32px; height: 32px; }
+.notice.controller .notice-art { background: #181b22; box-shadow: inset 0 0 0 1px #4a5162; }
+
+/* sign-in window */
+#login footer .link { display: inline-flex; align-items: center; gap: 7px; }

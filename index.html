@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self'">
+<title>NXILauncher</title>
+<link rel="stylesheet" href="store.css">
+<link rel="stylesheet" href="bigpicture.css">
+<link rel="stylesheet" href="notices.css">
+<link rel="stylesheet" href="nxi.css">
+<link rel="stylesheet" href="intro.css">
+</head>
+<body>
+<header class="chrome">
+  <div class="titlerow">
+    <div class="brand">
+      <img src="assets/logo.png" alt="">
+      <span><b>NXI</b>Launcher</span>
+    </div>
+    <div class="title-actions">
+      <button id="big-toggle" class="account" type="button" title="Big Picture mode (F11)">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/></svg>
+        <span>Big Picture</span>
+      </button>
+      <button id="bell" class="account bell" type="button" aria-label="Notifications" aria-expanded="false" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg>
+        <b id="bell-count" hidden></b>
+      </button>
+      <button id="account" class="account" type="button" aria-haspopup="menu" hidden></button>
+    </div>
+  </div>
+  <nav id="nav" class="mainnav" aria-label="Main navigation" hidden></nav>
+</header>
+
+<main id="content"></main>
+<div id="big"></div>
+
+<footer id="statusbar" class="statusbar" hidden>
+  <span id="status-left"></span>
+  <button id="status-downloads" type="button">
+    <span id="status-text">Downloads</span>
+    <span class="bar" hidden><i></i></span>
+  </button>
+  <span id="status-right"></span>
+</footer>
+
+<div id="menu" class="menu" role="menu" hidden></div>
+<section id="notices" class="notices" aria-label="Notifications" hidden></section>
+<dialog id="pair" class="pair" aria-label="Link a phone"></dialog>
+<dialog id="confirm" class="confirm" aria-labelledby="confirm-title">
+  <form method="dialog">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-text"></p>
+    <div class="row">
+      <button class="btn" value="cancel">Cancel</button>
+      <button id="confirm-ok" class="btn blue" value="ok">OK</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="crop" class="crop" aria-labelledby="crop-title">
+  <h2 id="crop-title"></h2>
+  <canvas id="crop-canvas" tabindex="0" aria-label="Picture preview. Drag or use the arrow keys to move it."></canvas>
+  <label class="zoom"><span>Zoom</span><input id="crop-zoom" type="range" min="1" max="4" step="0.01" value="1"></label>
+  <p class="note">Drag to move the picture. Scroll or use the slider to zoom.</p>
+  <div class="row">
+    <button id="crop-cancel" class="btn" type="button">Cancel</button>
+    <button id="crop-save" class="btn blue" type="button">Save picture</button>
+  </div>
+</dialog>
+<dialog id="big-menu" class="big-menu" aria-label="Big Picture menu"></dialog>
+<dialog id="osk" class="osk" aria-label="On-screen keyboard"></dialog>
+<div id="toasts" popover="manual" aria-live="polite"></div>
+
+<script src="ui.js"></script>
+<script src="brands.js"></script>
+<script src="art.js"></script>
+<script src="auth.js"></script>
+<script src="nxi.js"></script>
+<script src="profile.js"></script>
+<script src="gamepad.js"></script>
+<script src="sfx.js"></script>
+<script src="controller.js"></script>
+<script src="intro-sounds.js"></script>
+<script src="intro.js"></script>
+<script src="bigpicture.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>

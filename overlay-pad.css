@@ -1,0 +1,48 @@
+/* The controller menu in the overlay. Sized from the screen so it reads from across a room. */
+#pad { display: none; }
+body.pad-mode > .ov-top, body.pad-mode > .ov-summary, body.pad-mode > #windows, body.pad-mode > .ov-dock { display: none; }
+body.pad-mode { background: linear-gradient(90deg, rgba(5, 7, 14, .96), rgba(5, 7, 14, .82) 45%, rgba(5, 7, 14, .6)); cursor: default; }
+body.pad-mode #pad { display: grid; grid-template-columns: minmax(15em, 22em) minmax(0, 1fr); height: 100vh; font-size: clamp(13px, 1.15vw, 30px); }
+body.pad-mode.shown #pad { animation: pad-in .22s ease-out; }
+@keyframes pad-in { from { opacity: 0; transform: translateX(-3em); } }
+
+#pad button:focus, #pad li:focus, body.pad-mode .confirm button:focus { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(138, 107, 255, .55); }
+.pad-side { display: flex; flex-direction: column; gap: 1em; min-height: 0; padding: 1.4em 1.2em; background: rgba(23, 26, 38, .92); border-right: 2px solid; border-image: linear-gradient(#22d3ff, #6c63ff, #f044ff) 1; }
+#pad .brand img { width: 2.4em; height: 2.4em; }
+#pad .brand span { font-size: 1.15em; }
+#pad-head { display: grid; gap: .15em; }
+#pad-head h1 { font-size: 1.5em; line-height: 1.2; }
+#pad-head small { color: var(--muted); font-size: .85em; }
+#pad-menu { display: flex; flex-direction: column; gap: .35em; min-height: 0; padding: 6px; margin: 0 -6px; overflow: auto; }
+#pad-menu button { display: flex; flex: none; align-items: center; gap: .8em; padding: .7em 1em; background: none; border: 0; border-radius: .4em; font-size: 1.1em; text-align: left; }
+#pad-menu button .icon { width: 1.3em; height: 1.3em; }
+#pad-menu button[aria-current] { background: linear-gradient(90deg, rgba(34, 211, 255, .28), rgba(176, 92, 255, .28)); color: #fff; }
+#pad-menu button.danger[aria-current] { background: rgba(217, 83, 79, .5); }
+
+.pad-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 2em 2.5em 1.2em; }
+#pad-title { margin-bottom: .8em; font-size: 1.8em; font-weight: 500; }
+#pad-panel { display: flex; flex: 1; flex-direction: column; align-items: stretch; gap: .6em; min-height: 0; width: min(46em, 100%); padding: 8px; margin: 0 -8px; overflow: auto; }
+#pad-panel > * { flex: none; }
+#pad-panel ul { display: grid; gap: .5em; margin: 0; padding: 0; list-style: none; }
+#pad-panel li { border-radius: .4em; }
+#pad-panel .ov-list li { display: flex; align-items: center; gap: .9em; padding: .7em .9em; background: rgba(0, 0, 0, .35); }
+#pad-panel .ov-list li > div { display: grid; flex: 1; gap: .25em; min-width: 0; }
+#pad-panel .ov-list li small, #pad-panel .ov-list li div > span:not(.bar) { color: var(--muted); font-size: .9em; }
+#pad-panel .ov-list li b { color: #e9b949; white-space: nowrap; }
+#pad-panel .ov-list li:not(.earned) .medal { opacity: .7; }
+#pad-panel .medal { width: 3em; height: 3em; }
+#pad-panel .medal .icon { width: 1.6em; height: 1.6em; }
+#pad-panel .notice-row { background: rgba(0, 0, 0, .35); border: 0; }
+#pad-panel .notice-row small, #pad-panel .notice-row span, #pad-panel .notice-row time { font-size: .85em; }
+#pad-panel .btn { min-height: 2.7em; font-size: 1em; }
+#pad-panel .link { align-self: flex-start; font-size: 1em; }
+#pad-panel .note { font-size: 1em; }
+#pad-panel .row { display: flex; flex-wrap: wrap; gap: .6em; }
+#pad-panel .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(13em, 1fr)); gap: .8em; }
+.pad-volume { display: flex; flex-wrap: wrap; align-items: center; gap: .6em; padding: .6em .9em; background: rgba(0, 0, 0, .35); border-radius: .4em; }
+.pad-volume span { margin-right: auto; }
+#pad-panel .pad-toggle { justify-content: space-between; }
+.pad-toggle b { color: #7fd0ff; }
+#pad-hints { margin: .8em 0 0 auto; }
+body.pad-mode .confirm { font-size: clamp(14px, 1.2vw, 30px); }
+body.pad-mode .confirm .btn { min-height: 2.8em; font-size: 1em; }
